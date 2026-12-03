@@ -235,11 +235,12 @@ console.log("all checks passed");
 
 function esc(text) { return String(text); }
 
-function changesHtml(changes) {
+function changesHtml(changes, buttonLabel) {
+  const label = buttonLabel || "听这段";
   return changes.map((change) => `<div class="change">
             <p class="where">${esc(change[0])}</p>
             <p class="notation">${esc(change[1])}</p>
-            <button type="button" class="btn" data-chords="${esc(change[2])}">听这段</button>
+            <button type="button" class="btn" data-chords="${esc(change[2])}">${esc(label)}</button>
           </div>`).join("\n");
 }
 
@@ -298,19 +299,23 @@ const IN_KEY = {
     lead: "斜杠在这里是低音线，不是一串 C 根音。先听 C、G/B、Am、Am/G，低音是 C、B、A、G。再听 C、C/E、F、G，低音走到三音。",
   },
   secondary: {
-    lead: "默认是 D7，V/V，去 G。E7 是 V/vi，去 Am，也是 a 小调的属七。A7 是 V/ii，去 Dm。C7 是 V/IV，去 F。C7 不是主和弦的色彩。",
+    lead: "默认是 D7，V/V，去 G。E7 是 V/vi，去 Am，也是 a 小调的属七。A7 是 V/ii，去 Dm。C7 是 V/IV，去 F。C7 不是主和弦的色彩。副属也可以加降九，例如 E7♭9 去 Am，A7♭9 去 Dm。写法在 <a class=\"site-back\" href=\"../dom7b9/index.html\">属7降9</a>。",
   },
   dim: {
-    lead: "默认是 C♯°7，夹在 C 和 Dm 中间：I 到升 I 减七再到 ii。另一钮是进到 V 的连接，不是把 C°7 当成主角。",
+    lead: "默认是 C♯°7，夹在 C 和 Dm 中间：I 到升 I 减七再到 ii。另一钮是进到 V 的连接，不是把 C°7 当成主角。E7♭9 如果带上五音 B，上面是 G♯°7；<a class=\"site-back\" href=\"../dom7b9/index.html\">属7降9</a>那一课低音仍守着属音 E。",
   },
   borrow: {
     lead: "默认是 iv：Fm 换掉 F，听 F、Fm、C。bVI 是 Ab，bVII 是 Bb。借来的小主和弦不是这一课的第一钮。",
   },
   dom9: {
-    lead: "属九和属十三放在 V：默认 G9，下一钮是 G13，都去 C、Cmaj7 或 C6。C9 那一钮标成布鲁斯式主和弦或去 F 的 V/IV，不是默认。",
+    lead: "属九和属十三放在 V：默认 G9，下一钮是 G13，都去 C、Cmaj7 或 C6。C9 那一钮标成布鲁斯式主和弦或去 F 的 V/IV，不是默认。G9 的九音是 A。G7♭9 的九音是 A♭，写在 <a class=\"site-back\" href=\"../dom7b9/index.html\">属7降9</a>。",
+  },
+  dom7b9: {
+    lead: "默认放在去 Am 的那一级：E7♭9，音是 E、G♯、D、F（五音 B 可以不加）。F 是降九，在属音 E 上方半音。也可以用在 V：G7♭9（G、B、F、A♭）去 C。A7♭9 去 Dm，是 V/ii。",
+    extra: "E7♭9 如果带上五音 B，上面四个音就是 G♯°7。低音守着属音 E 时，它是属7降9；低音改成 G♯、B、D 或 F，它就更像经过减那一课里的减七。这一课默认排列是 E、G♯、D、F，五音可以不加。",
   },
   altered: {
-    lead: "变化音仍是 C 调的 V：G7 加上降九、升九、升十一或降十三，去 C 或 Am。a 小调如果要用更紧的属七，点最后的 E7b9，那不是默认。",
+    lead: "变化音仍是 C 调的 V：G7 加上降九、升九、升十一或降十三，去 C 或 Am。a 小调如果要用更紧的属七，点最后的 E7b9，那不是默认。降九单独的一课在 <a class=\"site-back\" href=\"../dom7b9/index.html\">属7降9</a>，默认是 E7♭9 去 Am。",
   },
   tritone: {
     lead: "bII7 换掉 V7。C 调里用 Db7 代替 G 或 G7，低音 Db 走到 C。它和 G7 共用 B 和 F 这一组三全音。",
@@ -326,7 +331,7 @@ function inKeyHtml(lesson) {
   return `    <section class="in-key" aria-labelledby="inKeyHeading">
       <div class="section-h"><span>级数</span><h2 id="inKeyHeading">在 C 调里放在几级</h2></div>
       <p class="prose">${block.lead}</p>
-      <p class="prose"><a class="site-back" href="../../map/index.html">C 调实用地图</a> · <a class="site-back" href="../../swap/index.html">常用进行的替换</a> · <a class="site-back" href="../../modes/index.html">教会调式</a></p>
+${block.extra ? `      <p class="prose">${block.extra}</p>\n` : ""}      <p class="prose"><a class="site-back" href="../../map/index.html">C 调实用地图</a> · <a class="site-back" href="../../swap/index.html">常用进行的替换</a> · <a class="site-back" href="../../modes/index.html">教会调式</a></p>
     </section>\n`;
 }
 
@@ -421,15 +426,15 @@ ${inKeyHtml(lesson)}    <div class="toolbar">
       <p class="prose">${lesson.daily}</p>
     </section>
     <section aria-labelledby="useHeading">
-      <div class="section-h"><span>05</span><h2 id="useHeading">用到歌里</h2></div>
-      <p class="prose">先听它在歌里干什么，再仿两三格和弦，最后放进自己的进行。没有歌词。点下去先是柱式和弦，再把同一段用琶音走一遍，大约每分钟 90 拍。每格通常是一小节。这段按写下的调，不跟上面选的调走。</p>
+      <div class="section-h"><span>05</span><h2 id="useHeading">${lesson.useHeading || "用到歌里"}</h2></div>
+      <p class="prose">${lesson.useIntro || "先听它在歌里干什么，再仿两三格和弦，最后放进自己的进行。没有歌词。点下去先是柱式和弦，再把同一段用琶音走一遍，大约每分钟 90 拍。每格通常是一小节。这段按写下的调，不跟上面选的调走。"}</p>
       <p class="status" id="loopStatus" hidden></p>
       ${songsHtml(lesson)}
       <h3 class="group-title">用</h3>
       <article class="song pop">
         <h3>${lesson.useTitle}</h3>
         <p class="beat"><span class="label">用</span>${lesson.useText}</p>
-        <div class="changes">${changesHtml(lesson.useChanges)}</div>
+        <div class="changes">${changesHtml(lesson.useChanges, lesson.listenLabel)}</div>
       </article>
     </section>
     <footer>
