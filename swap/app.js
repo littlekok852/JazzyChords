@@ -28,7 +28,7 @@
     V: {
       roman: "V", base: "G",
       pop: [chord("G"), chord("Gsus4", "Gsus4", "通常再落到 G"), chord("G7"), chord("G9"), chord("G/B", "G/B", "转位")],
-      jazz: [chord("G13"), chord("G7alt", "G7alt", "更紧的 V，级数没变")],
+      jazz: [chord("G13"), chord("G7alt", "G7alt", "更紧的 V，级数没变"), chord("G7b9", "G7b9", "更紧的 V，级数没变")],
       func: [chord("Db7", "Db7", "降Ⅱ代Ⅴ"), chord("Db9", "Db9", "降Ⅱ代Ⅴ"), chord("Db7#11", "Db7#11", "降Ⅱ代Ⅴ"), chord("Bb", "Bb", "降Ⅶ代Ⅴ")],
       before: [chord("D7", "D7", "V/V")]
     },
@@ -44,7 +44,7 @@
       pop: [chord("Dm"), chord("Dm7"), chord("Dm9")],
       jazz: [],
       func: [],
-      before: [chord("A7", "A7", "V/ii"), chord("C#dim7", "C#°7", "夹在 C 和 Dm 之间")]
+      before: [chord("A7", "A7", "V/ii"), chord("A7b9", "A7b9", "V/ii"), chord("C#dim7", "C#°7", "夹在 C 和 Dm 之间")]
     },
     i: {
       roman: "i", base: "Am",
@@ -54,7 +54,7 @@
     ivm: {
       roman: "iv", base: "Dm",
       pop: [chord("Dm"), chord("Dm7"), chord("Dm9")],
-      jazz: [], func: [], before: [chord("A7", "A7", "V/iv")]
+      jazz: [], func: [], before: [chord("A7", "A7", "V/iv"), chord("A7b9", "A7b9", "V/iv")]
     },
     VI: {
       roman: "VI", base: "F",

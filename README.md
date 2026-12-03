@@ -67,6 +67,7 @@ node lessons/maj7/verify.js
 | `lessons/dim/` | 经过减 |
 | `lessons/borrow/` | 调式互换 |
 | `lessons/dom9/` | 属九 / 属十三 |
+| `lessons/dom7b9/` | 属7降9 |
 | `lessons/altered/` | 变化音 |
 | `lessons/tritone/` | 三全音代替 |
 | `lessons/twfive/` | ii–V–I |
