@@ -192,8 +192,10 @@
     return ascii(symbol)
       .replace(/dim7/g, "°7")
       .replace(/dim/g, "°")
-      .replace(/b/g, "♭")
-      .replace(/#/g, "♯");
+      .replace(/([A-G])b/g, "$1♭")
+      .replace(/b(?=\d)/g, "♭")
+      .replace(/([A-G])#/g, "$1♯")
+      .replace(/#(?=\d)/g, "♯");
   }
 
   function toneNames(symbol) {

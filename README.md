@@ -47,6 +47,7 @@ python3 -m http.server 8741
 node lessons/add9/verify.js
 node lessons/six/verify.js
 node lessons/maj7/verify.js
+node charts/verify.js
 ```
 
 ## 目录
