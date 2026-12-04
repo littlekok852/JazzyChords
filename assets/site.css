@@ -573,3 +573,49 @@ body.home {
 
 .text-btn { padding: 7px 12px; border-radius: 999px; }
 .text-btn.primary { background: var(--ink); color: #f7f1e6; border-color: var(--ink); }
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.chart-bar {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 8px 10px 10px;
+  box-shadow: var(--shadow);
+}
+.chart-bar.is-on { box-shadow: inset 0 0 0 2px var(--brass), var(--shadow); }
+.chart-bar .bar-no {
+  margin: 0 0 4px;
+  color: var(--soft);
+  font-size: 12px;
+}
+.chord-hit, .field input, .field textarea {
+  font: inherit;
+  color: var(--ink);
+}
+.chord-hit {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  text-align: left;
+  background: rgba(255, 251, 245, 0.72);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.chord-hit.is-on { border-color: var(--brass); background: #f3e0c4; }
+.chord-hit b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 560; }
+.chord-hit span { color: var(--soft); font-size: 12px; }
+.field { display: grid; gap: 4px; margin-top: 8px; }
+.field span { color: var(--soft); font-size: 13px; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
