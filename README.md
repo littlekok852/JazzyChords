@@ -57,6 +57,7 @@ node lessons/maj7/verify.js
 | `map/` | C 调实用地图 |
 | `swap/` | 常用进行的替换 |
 | `modes/` | 教会调式。大调色彩主音 C，小调色彩主音 A |
+| `charts/` | 四首标准曲的短谱。C 调和弦或级数，可改，存在浏览器里 |
 | `lessons/add9/` | add9 |
 | `lessons/six/` | 6 / 6/9 |
 | `lessons/maj7/` | 大七 / 大九 |
